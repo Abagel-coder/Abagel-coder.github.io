@@ -4,64 +4,49 @@ const skills = [
     title: 'Languages',
     color: '#46C9B8',
     items: [
-      { name: 'Python', note: 'ML and scripts' },
-      { name: 'C++', note: 'Competitive programming' },
-      { name: 'JavaScript', note: 'Frontend scripting' },
-      { name: 'C', note: 'Systems programming and CPU emulator' },
-      { name: 'Assembly', note: 'ISA-level instruction design' }
+      { name: 'C' },
+      { name: 'C++' },
+      { name: 'Python' },
+      { name: 'JavaScript' },
+      { name: 'Java' },
+      { name: 'SQL' }
     ]
   },
   {
-    id: 'mlvision',
-    title: 'ML & Vision',
+    id: 'architecture',
+    title: 'Computer Architecture',
     color: '#46C9B8',
     items: [
+      { name: 'RISC-V' },
+      { name: 'ISA and datapath design' },
+      { name: '5-stage pipelining' },
+      { name: 'Hazard detection and forwarding' },
+      { name: 'Branch prediction' },
+      { name: 'Cache hierarchy design' }
+    ]
+  },
+  {
+    id: 'hardware',
+    title: 'Hardware',
+    color: '#46C9B8',
+    items: [
+      { name: 'Arduino' },
+      { name: 'Logisim' }
+    ]
+  },
+  {
+    id: 'toolsml',
+    title: 'Tools & ML',
+    color: '#46C9B8',
+    items: [
+      { name: 'Git' },
+      { name: 'Linux' },
+      { name: 'Docker' },
+      { name: 'Valgrind' },
       { name: 'TensorFlow' },
       { name: 'Scikit-Learn' },
       { name: 'OpenCV' },
-      { name: 'LLMs' },
-      { name: 'Explainable AI' }
-    ]
-  },
-  {
-    id: 'web',
-    title: 'Web & Backend',
-    color: '#46C9B8',
-    items: [
-      { name: 'React' },
-      { name: 'Node.js' },
-      { name: 'Express' },
-      { name: 'Flask' },
-      { name: 'Django' },
-      { name: 'Wagtail' },
-      { name: 'Tailwind CSS' },
-      { name: 'Git' }
-    ]
-  },
-  {
-    id: 'data',
-    title: 'Data & Infra',
-    color: '#46C9B8',
-    items: [
-      { name: 'MongoDB' },
-      { name: 'Docker' },
-      { name: 'Vercel' },
-      { name: 'WebAuthn / FIDO2' },
-      { name: 'Linux / Server Admin' }
-    ]
-  },
-  {
-    id: 'systems',
-    title: 'Systems',
-    color: '#46C9B8',
-    items: [
-      { name: 'Computer Architecture' },
-      { name: 'ISA Design' },
-      { name: 'Pipelining' },
-      { name: 'Branch Prediction' },
-      { name: 'Cache Design' },
-      { name: 'Superscalar and Out-of-Order Models' },
-      { name: 'Compilers' }
+      { name: 'YOLO' }
     ]
   }
 ]

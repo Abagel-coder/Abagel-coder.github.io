@@ -1,38 +1,54 @@
 const leadership = [
   {
+    id: 'salimi',
+    role: 'Undergraduate Researcher',
+    org: 'Salimi Lab, UC San Diego',
+    years: '2026–Present',
+    highlights: [
+      'Running tau-bench and CAR-bench LLM agent benchmarks on AWS Bedrock to test how well agents use tools',
+      'Working with two graduate students and two undergraduates on research in LLM agents and post-training'
+    ]
+  },
+  {
+    id: 'triton',
+    role: 'Autonomy Team Member',
+    org: 'Triton Robotics, UC San Diego',
+    years: '2026–Present',
+    highlights: [
+      "Set up the team's server infrastructure and built a synthetic data pipeline on it with NVIDIA Omniverse Replicator, generating 1,350 armor panel images across varied lighting and scene conditions",
+      'Built and labeled a custom computer vision dataset for armor plate detection and trained a lightweight YOLO detector on it'
+    ]
+  },
+  {
     id: 'asdp',
     role: 'Lead Student Researcher',
     org: 'Aspiring Scholars Directed Research Program',
     years: '2022–2025',
-    desc: "Researched explainable AI on chest X-rays with mentor Dr. Liu. First author of a Journal of Emerging Investigators paper comparing Grad-CAM and Deep Taylor Decomposition on pneumonia predictions. Also maintained the group's server."
+    highlights: [
+      'First author of Journal of Emerging Investigators paper comparing explainable-AI methods on medical data',
+      "Maintained the group's server infrastructure and cut latency by 40% through performance tuning"
+    ]
   },
   {
     id: 'csclub',
-    role: 'Computer Science Club President',
-    org: 'Foothill High School',
+    role: 'President',
+    org: 'Computer Science Club, Foothill High School',
     years: '2023–2025',
-    desc: 'Led the club curriculum and community: taught Python, data structures, and algorithms; organized workshops; and coordinated Falcon Hacks, a student hackathon that attracted 200+ participants.'
+    highlights: [
+      'Taught Python, data structures, and algorithms through weekly workshops to 30+ students',
+      'Organized a 200+ participant student hackathon, coordinating volunteers, sponsors, and logistics'
+    ]
   },
   {
-    id: 'projectpc',
-    role: 'Web Developer',
-    org: 'Project PC · Veteran Mental Health Nonprofit',
-    years: '2024',
-    desc: "Migrated the nonprofit's website from WordPress to a Django (Wagtail) backend and developed its event-selection feature."
-  },
-  {
-    id: 'sci-eng',
-    role: 'Science Olympiad Engineering Captain',
-    org: 'Foothill High School',
-    years: '2024–2025',
-    desc: 'Captained engineering and coding events: designed practice plans, mentored teammates on problem solving, and ran mock competitions to prepare the team for regionals.'
-  },
-  {
-    id: 'sci-sec',
-    role: 'Science Olympiad Secretary',
-    org: 'Foothill High School',
-    years: '2025–2026',
-    desc: 'Managed team communications and logistics, kept practice schedules and documentation, and mentored newer members in engineering events and research methods.'
+    id: 'sciolymp',
+    role: 'Engineering Captain (2024–2025), Secretary (2025–2026)',
+    org: 'Science Olympiad, Foothill High School',
+    years: '2024–2026',
+    highlights: [
+      "Organized the team's mock competition for 5 schools and about 300 students, managing volunteers and day-of logistics",
+      'Built Robot Tour robots with motor encoders and PID control for precise autonomous navigation',
+      'Built an Arduino weight sensor with a Wheatstone bridge, handling the wiring, calibration, and code'
+    ]
   }
 ]
 

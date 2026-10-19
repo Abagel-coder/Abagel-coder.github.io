@@ -141,7 +141,7 @@ nav.nav-rail::before{content:'';position:absolute;left:50%;top:34px;bottom:34px;
 .timeline-node{position:relative;display:flex;gap:12px;align-items:flex-start}
 /* Connecting line from each node's dot down to the next */
 .timeline-node:not(:last-child)::before{content:'';position:absolute;left:5px;top:12px;bottom:-16px;width:2px;background:rgba(70,201,184,0.25);z-index:0}
-.timeline-dot{position:relative;z-index:1;width:12px;height:12px;border-radius:50%;background:var(--accent-teal);margin-top:6px}
+.timeline-dot{position:relative;z-index:1;width:12px;height:12px;flex-shrink:0;border-radius:50%;background:var(--accent-teal);margin-top:6px}
 .timeline-content{background:transparent}
 .timeline-role{margin:0;font-family:'Space Grotesk'}
 .timeline-meta{font-family:'IBM Plex Mono';font-size:13px;color:rgba(243,239,227,0.8)}
