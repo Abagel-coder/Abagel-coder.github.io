@@ -1,68 +1,114 @@
-import React from 'react'
-import NavRail from './components/NavRail'
-import Education from './components/Education'
-import Skills from './components/Skills'
-import Projects from './components/Projects'
-import Leadership from './components/Leadership'
-import Awards from './components/Awards'
-import HeroFigure from './components/HeroFigure'
-import AnimateOnView from './components/AnimateOnView'
+import React, { useCallback, useEffect, useState } from 'react'
+import apps from './data/apps'
+import AppContent from './components/AppContent'
+import Icon from './components/Icon'
+import Landing from './components/Landing'
+import Robot from './components/Robot'
+import Taskbar from './components/Taskbar'
+import Wallpaper from './components/Wallpaper'
+import Window from './components/Window'
+
+const find = (id) => apps.find((app) => app.id === id)
+const focusSoon = (selector) =>
+  requestAnimationFrame(() => document.querySelector(selector)?.focus({ preventScroll: true }))
 
 export default function App() {
-  return (
-    <div className="app">
-      <NavRail />
-      <main className="content">
-        <section id="hero" className="section hero">
-          <div className="hero-left">
-            <p className="eyebrow">UC SAN DIEGO · COMPUTER ENGINEERING · CLASS OF 2029</p>
-            <h1 className="display">Anish Baghel</h1>
-            <p className="subhead">I build close to the hardware. I wrote a C toolchain and CPU simulator for a custom 32-bit ISA, and built a grade portal with 3,000+ monthly users.</p>
-            <div className="cta-row">
-              <a href="#projects" className="btn btn-primary">View Projects →</a>
-              <a href="#contact" className="btn btn-ghost">Contact</a>
-            </div>
-          </div>
-          <HeroFigure />
-        </section>
+  // open keeps the order windows were opened. stack keeps which is in front, last on top.
+  const [open, setOpen] = useState([])
+  const [stack, setStack] = useState([])
+  const [night, setNight] = useState(false)
+  const [off, setOff] = useState(false)
+  const active = stack[stack.length - 1]
 
-        <section id="about" className="section">
-          <AnimateOnView>
-            <h2>About & Education</h2>
-            <p>I'm a Computer Engineering student at UCSD, and I expect to graduate in June 2029. I do research on LLM agents and post-training in the Salimi Lab, and I'm on the autonomy team at Triton Robotics. I like computer architecture, C, and microcontrollers. Before UCSD I did competitive programming and was first author on a paper comparing explainable AI methods.</p>
-            <Education />
-          </AnimateOnView>
-        </section>
+  const raise = useCallback((id) => {
+    setStack((ids) => (ids[ids.length - 1] === id ? ids : [...ids.filter((other) => other !== id), id]))
+  }, [])
 
-        <section id="projects" className="section">
-          <h2>Projects</h2>
-          <Projects />
-        </section>
+  const openApp = useCallback(
+    (id) => {
+      setOpen((ids) => (ids.includes(id) ? ids : [...ids, id]))
+      raise(id)
+      focusSoon(`.window[aria-label="${find(id).name}"]`)
+    },
+    [raise]
+  )
 
-        <section id="experience" className="section">
-          <h2>Experience & Leadership</h2>
-          <Leadership />
-        </section>
+  const closeApp = useCallback((id) => {
+    setOpen((ids) => ids.filter((other) => other !== id))
+    setStack((ids) => ids.filter((other) => other !== id))
+    focusSoon(`.apps [data-app="${id}"]`)
+  }, [])
 
-        <section id="skills" className="section">
-          <h2>Technical Skills</h2>
-          <Skills />
-        </section>
+  const turnOn = useCallback(() => {
+    setOff(false)
+    openApp('home')
+  }, [openApp])
 
-        <section id="awards" className="section">
-          <h2>Awards & Achievements</h2>
-          <Awards />
-        </section>
+  // The landing window opens after the icons exist, because it is placed beside them.
+  useEffect(() => openApp('home'), [openApp])
 
-        <section id="contact" className="section">
-          <h2>Contact</h2>
-          <p>If you'd like to collaborate or have questions, email me at <a href="mailto:anbaghel@ucsd.edu">anbaghel@ucsd.edu</a>.</p>
-          <p>
-            <a href="https://github.com/Abagel-coder" target="_blank" rel="noopener noreferrer">GitHub</a> ·
-            <a href="https://linkedin.com/in/anish-baghel" target="_blank" rel="noopener noreferrer"> LinkedIn</a>
-          </p>
-        </section>
+  useEffect(() => {
+    const onKey = (event) => {
+      if (event.key !== 'Escape') return
+      if (off) turnOn()
+      else if (active) closeApp(active)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [off, active, closeApp, turnOn])
+
+  if (off) {
+    return (
+      <main className="off">
+        <h2>It shut down when you asked.</h2>
+        <p>Every AI system should do that. It is part of why I want to work in AI safety.</p>
+        <button type="button" className="button" onClick={turnOn} autoFocus>
+          Turn it back on
+        </button>
       </main>
-    </div>
+    )
+  }
+
+  return (
+    <>
+      <Wallpaper night={night} />
+      <nav className="apps" aria-label="Apps">
+        {apps.map((app) => (
+          <button
+            key={app.id}
+            type="button"
+            data-app={app.id}
+            className={open.includes(app.id) ? 'on' : ''}
+            onClick={() => openApp(app.id)}
+          >
+            <Icon name={app.icon} animate="hover" />
+            <span>{app.name}</span>
+          </button>
+        ))}
+      </nav>
+      <main>
+        {open.map((id, index) => (
+          <Window
+            key={id}
+            app={find(id)}
+            index={index}
+            zIndex={100 + stack.indexOf(id)}
+            onFocus={() => raise(id)}
+            onClose={() => closeApp(id)}
+          >
+            {id === 'home' ? <Landing night={night} onOpen={openApp} /> : <AppContent app={find(id)} />}
+          </Window>
+        ))}
+      </main>
+      <Robot />
+      <Taskbar
+        open={open.map(find)}
+        active={active}
+        night={night}
+        onOpen={openApp}
+        onToggleNight={() => setNight(!night)}
+        onShutDown={() => setOff(true)}
+      />
+    </>
   )
 }
