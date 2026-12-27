@@ -113,8 +113,7 @@ const apps = [
       {
         points: [
           'It has 3,000+ monthly users.',
-          "I worked out the school district's undocumented grade API and built the portal on it.",
-          'I built it alone at first, and later with younger students.',
+          "I helped work out the school district's undocumented grade API and build the portal on it.",
           'I used feedback to cut unused features and lower login latency by 30%.'
         ]
       }
