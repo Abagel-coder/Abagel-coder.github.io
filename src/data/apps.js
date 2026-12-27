@@ -76,7 +76,7 @@ const apps = [
     sections: [
       {
         points: [
-          'I built a synthetic data pipeline with NVIDIA Omniverse Replicator. It generated 1,350 images of armor panels.'
+          'I built a synthetic data pipeline with NVIDIA Omniverse Replicator. It has generated 1,000+ images of armor panels so far.'
         ]
       }
     ]
